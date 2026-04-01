@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+</head>
+<body>
+<h1>Tasks</h1>
+
+<a href="{% url 'add_task' %}">Add Tasks</a>
+
+<table border="1">
+    <tr>
+        <th>Student Name</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Due Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for t in task %}
+    <tr>
+        <td>{{ t.student.name }}</td>
+        <td>{{ t.title }}</td>
+        <td>{{ t.desc }}</td>
+        <td>{{ t.status }}</td>
+        <td>{{ t.due_date }}</td>
+        <td>
+            <a href="{% url 'edit_task' t.id %}">Edit</a>
+
+
+            <a href="{% url 'delete_task' t.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
